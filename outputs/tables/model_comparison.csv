@@ -1,0 +1,4 @@
+,accuracy,top3_accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted
+Baseline CNN (scratch),0.9725,0.9968,0.9467,0.975,0.958,0.9743,0.9725,0.9729
+mobilenetv2_100 (transfer),0.988,0.9987,0.9856,0.9902,0.9877,0.9882,0.988,0.9881
+efficientnet_b0 (transfer),0.9961,0.9997,0.9914,0.9976,0.9944,0.9962,0.9961,0.9961

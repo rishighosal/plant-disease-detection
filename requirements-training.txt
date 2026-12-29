@@ -1,0 +1,12 @@
+# only needed to re-train (Kaggle / Colab already have most of these)
+torch
+torchvision
+timm
+onnx
+onnxruntime
+scikit-learn
+seaborn
+matplotlib
+pandas
+numpy
+pillow

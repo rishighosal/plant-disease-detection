@@ -1,0 +1,269 @@
+[
+ {
+  "index": 0,
+  "folder": "Pepper__bell___Bacterial_spot",
+  "name": "Pepper (bell): Bacterial spot",
+  "crop": "Pepper (bell)",
+  "condition": "Bacterial spot",
+  "healthy": false,
+  "cause": "Bacterium (Xanthomonas spp.)",
+  "severity": "moderate-high",
+  "symptoms": "Small water-soaked spots turning brown with yellow halos; raised scabby spots on fruit.",
+  "actions": [
+   "Remove and destroy badly infected plants",
+   "Apply a copper-based bactericide (with mancozeb if the label allows)",
+   "Do not handle plants when wet"
+  ],
+  "prevention": "Use certified seed; rotate for 2-3 years; avoid overhead irrigation.",
+  "headline": "Detected: Pepper (bell) Bacterial spot"
+ },
+ {
+  "index": 1,
+  "folder": "Pepper__bell___healthy",
+  "name": "Pepper (bell): Healthy",
+  "crop": "Pepper (bell)",
+  "condition": "Healthy",
+  "healthy": true,
+  "cause": null,
+  "severity": "none",
+  "symptoms": "No visible signs of disease.",
+  "actions": [
+   "No treatment needed",
+   "Keep scouting regularly"
+  ],
+  "prevention": "Rotate crops; use drip irrigation.",
+  "headline": "Pepper (bell) is healthy"
+ },
+ {
+  "index": 2,
+  "folder": "Potato___Early_blight",
+  "name": "Potato: Early blight",
+  "crop": "Potato",
+  "condition": "Early blight",
+  "healthy": false,
+  "cause": "Fungus (Alternaria solani)",
+  "severity": "moderate",
+  "symptoms": "Dark brown spots with concentric rings ('target' pattern) on older leaves.",
+  "actions": [
+   "Remove heavily infected lower leaves",
+   "Apply a labelled fungicide (e.g. chlorothalonil or mancozeb) at first symptoms",
+   "Keep plants well fed and irrigated (stress makes it worse)"
+  ],
+  "prevention": "Rotate crops; use certified seed tubers; clear crop debris.",
+  "headline": "Detected: Potato Early blight"
+ },
+ {
+  "index": 3,
+  "folder": "Potato___Late_blight",
+  "name": "Potato: Late blight",
+  "crop": "Potato",
+  "condition": "Late blight",
+  "healthy": false,
+  "cause": "Oomycete (Phytophthora infestans)",
+  "severity": "very high",
+  "symptoms": "Large water-soaked dark patches with white fuzzy growth underneath in damp weather; stems blacken.",
+  "actions": [
+   "Act within days: remove and destroy infected plants (bag them - do not compost)",
+   "Apply a protectant fungicide (chlorothalonil / mancozeb) and alternate with a systemic product as per label",
+   "Hill up soil around tubers and delay harvest until vines are dead"
+  ],
+  "prevention": "Certified seed, destroy volunteer plants and cull piles, avoid overhead watering.",
+  "headline": "Detected: Potato Late blight"
+ },
+ {
+  "index": 4,
+  "folder": "Potato___healthy",
+  "name": "Potato: Healthy",
+  "crop": "Potato",
+  "condition": "Healthy",
+  "healthy": true,
+  "cause": null,
+  "severity": "none",
+  "symptoms": "No visible signs of disease.",
+  "actions": [
+   "No treatment needed",
+   "Keep scouting - especially in cool, wet weather"
+  ],
+  "prevention": "Rotate crops and use certified seed.",
+  "headline": "Potato is healthy"
+ },
+ {
+  "index": 5,
+  "folder": "Tomato_Bacterial_spot",
+  "name": "Tomato: Bacterial spot",
+  "crop": "Tomato",
+  "condition": "Bacterial spot",
+  "healthy": false,
+  "cause": "Bacterium (Xanthomonas spp.)",
+  "severity": "moderate-high",
+  "symptoms": "Small dark greasy spots on leaves with yellow halos; rough scabby spots on fruit.",
+  "actions": [
+   "Remove infected plants/leaves",
+   "Apply a copper-based bactericide on a labelled schedule",
+   "Avoid working with wet plants"
+  ],
+  "prevention": "Use certified seed or transplants; rotate; use drip irrigation.",
+  "headline": "Detected: Tomato Bacterial spot"
+ },
+ {
+  "index": 6,
+  "folder": "Tomato_Early_blight",
+  "name": "Tomato: Early blight",
+  "crop": "Tomato",
+  "condition": "Early blight",
+  "healthy": false,
+  "cause": "Fungus (Alternaria solani)",
+  "severity": "moderate",
+  "symptoms": "Brown spots with concentric rings on lower leaves, yellowing around them.",
+  "actions": [
+   "Remove infected lower leaves",
+   "Mulch to stop soil splash",
+   "Apply a labelled fungicide (e.g. chlorothalonil, mancozeb or copper) every 7-10 days while conditions favour disease"
+  ],
+  "prevention": "Rotate crops; stake and prune for airflow.",
+  "headline": "Detected: Tomato Early blight"
+ },
+ {
+  "index": 7,
+  "folder": "Tomato_Late_blight",
+  "name": "Tomato: Late blight",
+  "crop": "Tomato",
+  "condition": "Late blight",
+  "healthy": false,
+  "cause": "Oomycete (Phytophthora infestans)",
+  "severity": "very high",
+  "symptoms": "Large greasy grey-green patches, white mould underneath in humid weather, brown firm fruit rot.",
+  "actions": [
+   "Act immediately: remove and bag infected plants (do not compost)",
+   "Apply a protectant fungicide (chlorothalonil, mancozeb or copper) before the disease spreads",
+   "Avoid wetting foliage; improve ventilation"
+  ],
+  "prevention": "Use resistant varieties; watch the weather - it spreads fast when cool and wet.",
+  "headline": "Detected: Tomato Late blight"
+ },
+ {
+  "index": 8,
+  "folder": "Tomato_Leaf_Mold",
+  "name": "Tomato: Leaf Mold",
+  "crop": "Tomato",
+  "condition": "Leaf Mold",
+  "healthy": false,
+  "cause": "Fungus (Passalora fulva)",
+  "severity": "moderate",
+  "symptoms": "Pale yellow spots on the upper leaf with olive-green mould underneath.",
+  "actions": [
+   "Lower humidity (under 85 %) and increase ventilation",
+   "Remove infected leaves",
+   "Apply a labelled fungicide (e.g. chlorothalonil or copper) if it spreads"
+  ],
+  "prevention": "Choose resistant varieties; space plants; avoid overhead watering.",
+  "headline": "Detected: Tomato Leaf Mold"
+ },
+ {
+  "index": 9,
+  "folder": "Tomato_Septoria_leaf_spot",
+  "name": "Tomato: Septoria leaf spot",
+  "crop": "Tomato",
+  "condition": "Septoria leaf spot",
+  "healthy": false,
+  "cause": "Fungus (Septoria lycopersici)",
+  "severity": "moderate",
+  "symptoms": "Many small round spots with dark borders and grey centres, mostly on lower leaves.",
+  "actions": [
+   "Remove infected lower leaves",
+   "Mulch and water at the base",
+   "Apply a labelled fungicide (chlorothalonil, mancozeb or copper) at first symptoms"
+  ],
+  "prevention": "Rotate crops 2+ years; clean up plant debris.",
+  "headline": "Detected: Tomato Septoria leaf spot"
+ },
+ {
+  "index": 10,
+  "folder": "Tomato_Spider_mites_Two_spotted_spider_mite",
+  "name": "Tomato: Spider mites (two-spotted)",
+  "crop": "Tomato",
+  "condition": "Spider mites (two-spotted)",
+  "healthy": false,
+  "cause": "Pest (two-spotted spider mite) - not a pathogen",
+  "severity": "moderate",
+  "symptoms": "Fine stippling, bronzing and webbing on the underside of leaves, worse in hot dry weather.",
+  "actions": [
+   "Spray leaves (especially undersides) with water to knock mites off",
+   "Use insecticidal soap, neem or horticultural oil; a labelled miticide only if severe",
+   "Protect predatory mites - avoid broad-spectrum insecticides"
+  ],
+  "prevention": "Reduce dust and water stress; scout undersides of leaves weekly.",
+  "headline": "Detected: Tomato Spider mites (two-spotted)"
+ },
+ {
+  "index": 11,
+  "folder": "Tomato__Target_Spot",
+  "name": "Tomato: Target Spot",
+  "crop": "Tomato",
+  "condition": "Target Spot",
+  "healthy": false,
+  "cause": "Fungus (Corynespora cassiicola)",
+  "severity": "moderate",
+  "symptoms": "Brown spots with concentric rings and yellow halos on leaves; sunken spots on fruit.",
+  "actions": [
+   "Remove infected leaves and plant debris",
+   "Improve airflow by staking and pruning",
+   "Apply a labelled fungicide (e.g. chlorothalonil or azoxystrobin)"
+  ],
+  "prevention": "Rotate crops; avoid overhead irrigation.",
+  "headline": "Detected: Tomato Target Spot"
+ },
+ {
+  "index": 12,
+  "folder": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+  "name": "Tomato: Yellow Leaf Curl Virus",
+  "crop": "Tomato",
+  "condition": "Yellow Leaf Curl Virus",
+  "healthy": false,
+  "cause": "Virus (begomovirus) spread by whiteflies",
+  "severity": "high",
+  "symptoms": "Upward-curling, yellowing, stunted leaves; poor fruit set.",
+  "actions": [
+   "There is no cure - remove and destroy infected plants",
+   "Control whiteflies (yellow sticky traps, insecticidal soap, insect-proof nets)",
+   "Remove weeds that host whiteflies"
+  ],
+  "prevention": "Use resistant varieties and reflective mulch; protect seedlings with nets.",
+  "headline": "Detected: Tomato Yellow Leaf Curl Virus"
+ },
+ {
+  "index": 13,
+  "folder": "Tomato__Tomato_mosaic_virus",
+  "name": "Tomato: Mosaic virus",
+  "crop": "Tomato",
+  "condition": "Mosaic virus",
+  "healthy": false,
+  "cause": "Virus (ToMV) - spreads by contact, tools and seed",
+  "severity": "high",
+  "symptoms": "Mottled light and dark green leaves, distorted fern-like leaves, stunting.",
+  "actions": [
+   "There is no cure - remove and destroy infected plants",
+   "Disinfect tools and wash hands (do not handle tobacco before touching plants)",
+   "Control weeds around the plot"
+  ],
+  "prevention": "Use certified virus-free seed and resistant varieties; rotate crops.",
+  "headline": "Detected: Tomato Mosaic virus"
+ },
+ {
+  "index": 14,
+  "folder": "Tomato_healthy",
+  "name": "Tomato: Healthy",
+  "crop": "Tomato",
+  "condition": "Healthy",
+  "healthy": true,
+  "cause": null,
+  "severity": "none",
+  "symptoms": "No visible signs of disease.",
+  "actions": [
+   "No treatment needed",
+   "Keep scouting weekly"
+  ],
+  "prevention": "Rotate crops, stake plants and water at the base.",
+  "headline": "Tomato is healthy"
+ }
+]

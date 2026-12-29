@@ -1,0 +1,67 @@
+{
+  "final_model": "efficientnet_b0 (transfer)",
+  "backbone": "efficientnet_b0",
+  "img_size": 224,
+  "num_classes": 15,
+  "confidence_threshold": 0.6,
+  "images": {
+    "train": 14436,
+    "val": 3094,
+    "test": 3094
+  },
+  "per_class_cap": null,
+  "test_metrics": {
+    "accuracy": 0.9961,
+    "top3_accuracy": 0.9997,
+    "precision_macro": 0.9914,
+    "recall_macro": 0.9976,
+    "f1_macro": 0.9944,
+    "precision_weighted": 0.9962,
+    "recall_weighted": 0.9961,
+    "f1_weighted": 0.9961
+  },
+  "all_models": {
+    "Baseline CNN (scratch)": {
+      "accuracy": 0.9725,
+      "top3_accuracy": 0.9968,
+      "precision_macro": 0.9467,
+      "recall_macro": 0.975,
+      "f1_macro": 0.958,
+      "precision_weighted": 0.9743,
+      "recall_weighted": 0.9725,
+      "f1_weighted": 0.9729
+    },
+    "mobilenetv2_100 (transfer)": {
+      "accuracy": 0.988,
+      "top3_accuracy": 0.9987,
+      "precision_macro": 0.9856,
+      "recall_macro": 0.9902,
+      "f1_macro": 0.9877,
+      "precision_weighted": 0.9882,
+      "recall_weighted": 0.988,
+      "f1_weighted": 0.9881
+    },
+    "efficientnet_b0 (transfer)": {
+      "accuracy": 0.9961,
+      "top3_accuracy": 0.9997,
+      "precision_macro": 0.9914,
+      "recall_macro": 0.9976,
+      "f1_macro": 0.9944,
+      "precision_weighted": 0.9962,
+      "recall_weighted": 0.9961,
+      "f1_weighted": 0.9961
+    }
+  },
+  "system": {
+    "parameters (M)": 4.03,
+    "size (MB, fp32)": 16.11,
+    "CPU latency mean (ms)": 29.98,
+    "CPU latency p95 (ms)": 31.47,
+    "GPU latency mean (ms)": 8.07
+  },
+  "validation_accuracy": {
+    "Baseline CNN (scratch)": 0.9692954104718811,
+    "mobilenetv2_100 (transfer)": 0.9877181641887525,
+    "efficientnet_b0 (transfer)": 0.9945054945054945
+  }
+}

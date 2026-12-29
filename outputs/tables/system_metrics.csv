@@ -1,0 +1,4 @@
+model,parameters (M),"size (MB, fp32)",CPU latency mean (ms),CPU latency p95 (ms),GPU latency mean (ms)
+Baseline CNN (scratch),1.58,6.31,22.17,22.75,2.4
+mobilenetv2_100 (transfer),2.24,8.97,22.96,23.87,6.03
+efficientnet_b0 (transfer),4.03,16.11,29.98,31.47,8.07

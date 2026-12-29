@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantDoctor AI - Plant Disease Detection</title>
+<meta name="description" content="Upload a leaf photo and detect plant diseases in real time. Deep-learning model (EfficientNet-B0) running in your browser.">
+<style>
+:root{--g:#2e7d32;--g2:#1b5e20;--bg:#f4f8f2;--card:#fff;--tx:#1d2b1f;--mut:#5f7263;--red:#c62828;--amb:#ef8f00;--line:#dfe8dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{background:linear-gradient(120deg,var(--g2),var(--g));color:#fff;padding:28px 5vw 34px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px)}header p{margin:6px 0 0;max-width:46em;opacity:.92}
+.pill{display:inline-block;background:#ffffff26;border-radius:99px;padding:3px 12px;font-size:13px;margin:12px 6px 0 0}
+main{max-width:1150px;margin:-18px auto 40px;padding:0 4vw}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 10px #1b5e2012}
+h2{font-size:18px;margin:0 0 12px}
+#drop{border:2px dashed #9bc29d;border-radius:12px;padding:26px 14px;text-align:center;cursor:pointer;background:#f7fbf6;transition:.2s}
+#drop.over{background:#e5f3e4;border-color:var(--g)}
+#drop b{display:block;font-size:17px}#drop span{color:var(--mut);font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+button.b{background:var(--g);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;cursor:pointer}button.b.alt{background:#fff;color:var(--g2);border:1.5px solid var(--g)}
+button.b:hover{filter:brightness(1.08)}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}.thumbs img:hover{border-color:var(--g)}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+#empty{color:var(--mut);text-align:center;padding:50px 10px}
+#res{display:none}
+.imgbox{position:relative;width:100%;max-width:340px;margin:0 auto}.imgbox canvas{width:100%;border-radius:12px;display:block}
+.tabs{display:flex;gap:6px;justify-content:center;margin:10px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer}.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.name{font-size:24px;font-weight:700;margin:14px 0 2px}.crop{color:var(--mut)}
+.badge{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;color:#fff;margin-left:8px;vertical-align:middle}
+.bar{height:12px;background:#e8efe6;border-radius:6px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--g);border-radius:6px}
+.top{font-size:14px;margin:6px 0}.top .bar{height:7px;margin:2px 0 6px}
+.rec{background:#f1f8e9;border-left:5px solid var(--g);border-radius:8px;padding:12px 14px;margin:12px 0}.rec.warn{background:#fff4e5;border-color:var(--amb)}.rec.bad{background:#fdecea;border-color:var(--red)}
+.rec ul{margin:6px 0 0 18px;padding:0}h3{font-size:15px;margin:14px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:6px}.kpi{background:#f4f8f2;border-radius:10px;padding:12px;text-align:center}.kpi b{font-size:24px;color:var(--g2);display:block}.kpi span{font-size:13px;color:var(--mut)}
+section.card{margin-top:20px}small,.disc{color:var(--mut);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 4vw 30px}
+.spin{display:none;text-align:center;color:var(--mut);padding:30px}
+</style></head><body>
+<header><h1>🌿 PlantDoctor AI</h1>
+<p>Upload a photo of a leaf and get an instant disease diagnosis with a confidence score, a heat-map of where the model looked, and a suggested action. Works for pepper, potato and tomato.</p>
+<span class="pill">EfficientNet-B0 · 15 classes</span><span class="pill" id="accPill">test accuracy …</span><span class="pill">100% in your browser - photos never leave your device</span></header>
+<main>
+<div class="grid">
+ <div class="card"><h2>1. Choose a leaf photo</h2>
+  <div id="drop"><b>Drop an image here or tap to browse</b><span>JPG / PNG · one leaf, good light, plain background works best</span></div>
+  <input id="file" type="file" accept="image/*" hidden><input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <div class="btns"><button class="b" id="bBrowse">📁 Upload photo</button><button class="b alt" id="bCam">📷 Take photo</button></div>
+  <h2 style="margin-top:22px">…or try a sample leaf</h2><div class="thumbs" id="thumbs"></div>
+  <p class="hint">Sample images come from the public PlantVillage dataset (some may have been seen during training).</p></div>
+ <div class="card"><h2>2. Diagnosis</h2>
+  <div id="status" class="spin">Loading the AI model (16 MB, first visit only)…</div>
+  <div id="empty">Pick or drop a leaf image to start.</div>
+  <div id="res">
+   <div class="imgbox"><canvas id="cv" width="224" height="224"></canvas></div>
+   <div class="tabs"><button id="tOrig">Original</button><button id="tHeat" class="on">Grad-CAM heat-map</button></div>
+   <div class="name"><span id="rName"></span><span class="badge" id="rSev"></span></div><div class="crop" id="rCrop"></div>
+   <div style="margin-top:10px"><b id="rConf"></b> confidence</div><div class="bar"><i id="rBar" style="width:0"></i></div>
+   <div id="rRec"></div>
+   <div id="rMore"></div>
+   <h3>Other possibilities</h3><div id="rTop"></div>
+   <p class="disc" id="rLat"></p>
+  </div></div>
+</div>
+<section class="card"><h2>Model performance (held-out test set)</h2><div class="kpis" id="kpis"></div>
+<p class="hint">Evaluated on 3,094 images the model never saw during training or model selection. Full report: confusion matrix, per-class precision/recall/F1 and Grad-CAM figures are in the project repository.</p></section>
+<section class="card"><h2>How it works</h2>
+<ol><li>The photo is resized to 224×224 and normalised (the same pre-processing used in training).</li><li>An <b>EfficientNet-B0</b> network (transfer learning from ImageNet, fine-tuned on PlantVillage with rotation, flip, zoom and brightness augmentation) predicts one of 15 crop-disease classes. It runs in your browser with ONNX Runtime Web - nothing is uploaded.</li>
+<li><b>Grad-CAM</b> highlights the image regions that drove the decision (for this network head the heat-map equals the class-activation map).</li><li>The result is matched to an agronomy knowledge base to give a plain-language recommended action.</li></ol>
+<p class="disc"><b>Limitations.</b> The model was trained on laboratory photos with a plain background; accuracy on field photos with clutter, shadows or several leaves can be lower. If the confidence is below 60 % the app asks you to retake the photo. Recommendations are generic guidance, not a prescription: confirm with a local agricultural extension officer and follow product labels and local regulations before applying any chemical.</p></section>
+</main><footer>PlantDoctor AI · deep-learning project · model: EfficientNet-B0 (ONNX) · runs on GitHub Pages</footer>
+<script src="ort/ort.wasm.min.js"></script>
+<script>
+const $=s=>document.querySelector(s); let session=null, CI=[], META={}, SAMPLES=[], last=null, heatOn=true;
+const SIZE=224, SEV={none:['Healthy','#2e7d32'],low:['Low','#7cb342'],'low-moderate':['Low-moderate','#9e9d24'],moderate:['Moderate','#ef8f00'],'moderate-high':['Moderate-high','#e65100'],high:['High','#d84315'],'very high':['Very high','#b71c1c'],unknown:['Unknown','#757575']};
+ort.env.wasm.wasmPaths=new URL('ort/',document.baseURI).href; ort.env.wasm.numThreads=1;           // GitHub Pages has no cross-origin isolation -> single thread
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function softmax(a){const m=Math.max(...a),e=a.map(x=>Math.exp(x-m)),s=e.reduce((x,y)=>x+y,0);return e.map(x=>x/s)}
+function jet(v){const r=Math.min(1,Math.max(0,1.5-Math.abs(4*v-3))),g=Math.min(1,Math.max(0,1.5-Math.abs(4*v-2))),b=Math.min(1,Math.max(0,1.5-Math.abs(4*v-1)));return[r*255,g*255,b*255]}
+function bilinear(src,n,out){const o=new Float32Array(out*out);for(let y=0;y<out;y++)for(let x=0;x<out;x++){const fy=Math.min(n-1,Math.max(0,(y+.5)/out*n-.5)),fx=Math.min(n-1,Math.max(0,(x+.5)/out*n-.5)),y0=Math.floor(fy),x0=Math.floor(fx),y1=Math.min(n-1,y0+1),x1=Math.min(n-1,x0+1),dy=fy-y0,dx=fx-x0;
+ o[y*out+x]=src[y0*n+x0]*(1-dy)*(1-dx)+src[y0*n+x1]*(1-dy)*dx+src[y1*n+x0]*dy*(1-dx)+src[y1*n+x1]*dy*dx}return o}
+async function init(){
+ $('#status').style.display='block';
+ try{
+  [CI,META,SAMPLES]=await Promise.all([fetch('class_info.json').then(r=>r.json()),fetch('metrics.json').then(r=>r.json()),fetch('samples.json').then(r=>r.json())]);
+  session=await ort.InferenceSession.create('model.onnx',{executionProviders:['wasm']});
+ }catch(e){$('#status').textContent='Could not load the model: '+e.message;return}
+ $('#status').style.display='none';
+ const t=META.test_metrics,pct=x=>(x*100).toFixed(2)+'%';
+ $('#accPill').textContent='test accuracy '+pct(t.accuracy);
+ $('#kpis').innerHTML=[[pct(t.accuracy),'accuracy'],[pct(t.precision_macro),'precision (macro)'],[pct(t.recall_macro),'recall (macro)'],[pct(t.f1_macro),'F1-score (macro)'],[META.images.test.toLocaleString(),'test images'],[META.system['size (MB, fp32)'].toFixed(0)+' MB','model size']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#thumbs').innerHTML=SAMPLES.map((s,i)=>`<img src="${s.file}" alt="${esc(s.name)}" title="${esc(s.name)}" data-i="${i}">`).join('');
+ document.querySelectorAll('#thumbs img').forEach(im=>im.onclick=()=>loadURL(im.src));
+}
+function loadURL(u){const im=new Image();im.onload=()=>run(im);im.src=u}
+function loadFile(f){if(!f)return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{run(im);URL.revokeObjectURL(u)};im.onerror=()=>alert('Could not read that image.');im.src=u}
+async function run(img){
+ if(!session){alert('The model is still loading - please wait a moment.');return}
+ const c=document.createElement('canvas');c.width=c.height=SIZE;const x=c.getContext('2d');x.drawImage(img,0,0,SIZE,SIZE);
+ const px=x.getImageData(0,0,SIZE,SIZE).data,t=new Float32Array(3*SIZE*SIZE),n=SIZE*SIZE;
+ for(let i=0;i<n;i++){t[i]=px[4*i]/255;t[n+i]=px[4*i+1]/255;t[2*n+i]=px[4*i+2]/255}
+ const t0=performance.now(),out=await session.run({image:new ort.Tensor('float32',t,[1,3,SIZE,SIZE])}),ms=performance.now()-t0;
+ const p=softmax(Array.from(out.logits.data)),K=p.length,order=[...p.keys()].sort((a,b)=>p[b]-p[a]),k=order[0],cs=out.cam.dims[2]*out.cam.dims[3];
+ let cam=Array.from(out.cam.data.slice(k*cs,(k+1)*cs)).map(v=>Math.max(0,v));const mx=Math.max(...cam)||1;cam=cam.map(v=>v/mx);
+ last={img:c,cam:bilinear(cam,out.cam.dims[2],SIZE),k,p,order,ms};show()
+}
+function draw(){const cv=$('#cv'),g=cv.getContext('2d');g.drawImage(last.img,0,0);if(!heatOn)return;const d=g.getImageData(0,0,SIZE,SIZE),o=d.data;
+ for(let i=0;i<SIZE*SIZE;i++){const [r,gg,b]=jet(last.cam[i]);o[4*i]=o[4*i]*.55+r*.45;o[4*i+1]=o[4*i+1]*.55+gg*.45;o[4*i+2]=o[4*i+2]*.55+b*.45}g.putImageData(d,0,0)}
+function show(){
+ const {k,p,order,ms}=last,a=CI[k],conf=p[k],ok=conf>=META.confidence_threshold;
+ $('#empty').style.display='none';$('#res').style.display='block';draw();
+ $('#rName').textContent=ok?a.name.split(': ')[1]||a.name:'Uncertain result';$('#rCrop').textContent=ok?a.crop:'Best guess: '+a.name;
+ const sv=SEV[a.severity]||SEV.unknown;const b=$('#rSev');b.style.display=ok?'inline-block':'none';b.textContent=a.healthy?'Healthy':'Severity: '+sv[0];b.style.background=sv[1];
+ $('#rConf').textContent=(conf*100).toFixed(1)+'%';$('#rBar').style.width=(conf*100)+'%';$('#rBar').style.background=ok?'#2e7d32':'#ef8f00';
+ if(!ok){$('#rRec').innerHTML='<div class="rec warn"><b>The model is not confident.</b> Retake the photo: one leaf, good daylight, plain background, in focus. If it is still unclear, ask a local agricultural expert.</div>';$('#rMore').innerHTML=''}
+ else{const cls=a.healthy?'':(['high','very high'].includes(a.severity)?'bad':'warn');
+  $('#rRec').innerHTML=`<div class="rec ${cls}"><b>${esc(a.healthy?a.headline+' - no action needed, keep monitoring.':a.headline+' → Suggested action: '+a.actions[0]+'.')}</b>${a.actions.length>1?'<ul>'+a.actions.slice(a.healthy?0:1).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}</div>`;
+  $('#rMore').innerHTML=(a.cause?`<h3>Cause</h3>${esc(a.cause)}`:'')+`<h3>What to look for</h3>${esc(a.symptoms)}<h3>Prevention</h3>${esc(a.prevention)}`}
+ $('#rTop').innerHTML=order.slice(0,3).map(i=>`<div class="top">${esc(CI[i].name)} - ${(p[i]*100).toFixed(1)}%<div class="bar"><i style="width:${p[i]*100}%;background:#81a784"></i></div></div>`).join('');
+ $('#rLat').textContent=`Prediction took ${ms.toFixed(0)} ms in your browser. Advisory only: confirm with a local agricultural extension officer and follow product labels before applying any chemical.`;
+}
+function setTab(on){heatOn=on;$('#tHeat').classList.toggle('on',on);$('#tOrig').classList.toggle('on',!on);if(last)draw()}
+$('#tHeat').onclick=()=>setTab(true);$('#tOrig').onclick=()=>setTab(false);
+$('#bBrowse').onclick=()=>$('#file').click();$('#bCam').onclick=()=>$('#cam').click();$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=e=>loadFile(e.target.files[0]);$('#cam').onchange=e=>loadFile(e.target.files[0]);
+const dz=$('#drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+init();
+</script></body></html>
