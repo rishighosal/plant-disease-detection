@@ -5,8 +5,8 @@ Pepper · Potato · Tomato - **15 classes**, **99.61 % test accuracy** (Efficien
 
 | | |
 |---|---|
-| 🌐 **Live web app (GitHub Pages, runs in your browser)** | `https://<your-username>.github.io/<repository>/` |
-| 🖥️ **Streamlit app** | `https://<your-app>.streamlit.app` (or run locally, see below) |
+| 🌐 **Live web app (GitHub Pages, runs in your browser)** | `https://rishighosal.github.io/plant-disease-detection/` |
+| 🖥️ **Streamlit app** | `https://plant-disease-detection-rishighosal.streamlit.app/` (or run locally, see below) |
 | 📄 **Project report** | [`report/Project_Report.pdf`](report/Project_Report.pdf) |
 
 ## Results (held-out test set, 3,094 images)
